@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-2.0
 VERSION = 4
 PATCHLEVEL = 19
-SUBLEVEL = 325
+SUBLEVEL = 157
 EXTRAVERSION =
 NAME = "People's Front"
 
@@ -25,6 +25,9 @@ unexport LC_ALL
 LC_COLLATE=C
 LC_NUMERIC=C
 export LC_COLLATE LC_NUMERIC
+
+export KBUILD_BUILD_VERSION=1
+export KBUILD_BUILD_TIMESTAMP="Mon Mar 25 06:12:26 UTC 2024"
 
 # Avoid interference with shell env settings
 unexport GREP_OPTIONS
@@ -1228,8 +1231,9 @@ $(vmlinux-dirs): prepare scripts
 	$(Q)$(MAKE) $(build)=$@ need-builtin=1
 
 define filechk_kernel.release
-	echo "$(KERNELVERSION)$$($(CONFIG_SHELL) $(srctree)/scripts/setlocalversion \
-		$(srctree) $(BRANCH) $(KMI_GENERATION))"
+	echo "4.19.157-perf-g19050d39787c"
+	# echo "$(KERNELVERSION)$$($(CONFIG_SHELL) $(srctree)/scripts/setlocalversion \
+	#	$(srctree) $(BRANCH) $(KMI_GENERATION))"
 endef
 
 # Store (new) KERNELRELEASE string in include/config/kernel.release
@@ -1314,9 +1318,11 @@ endif
 
 uts_len := 64
 ifneq (,$(BUILD_NUMBER))
-	UTS_RELEASE=$(KERNELRELEASE)-ab$(BUILD_NUMBER)
+	UTS_RELEASE=4.19.157-perf-g19050d39787c
+	# UTS_RELEASE=$(KERNELRELEASE)-ab$(BUILD_NUMBER)
 else
-	UTS_RELEASE=$(KERNELRELEASE)
+	UTS_RELEASE=4.19.157-perf-g19050d39787c
+	# UTS_RELEASE=$(KERNELRELEASE)
 endif
 define filechk_utsrelease.h
 	if [ `echo -n "$(UTS_RELEASE)" | wc -c ` -gt $(uts_len) ]; then \
