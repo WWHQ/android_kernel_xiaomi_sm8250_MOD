@@ -681,9 +681,9 @@ static int s_show(struct seq_file *m, void *p)
 			susfs_starts_with(iter->name, "handle_sepolicy") ||
 			susfs_starts_with(iter->name, "getenforce") ||
 			susfs_starts_with(iter->name, "setenforce") ||
-			susfs_starts_with(iter->name, "is_zygote") ||
+			susfs_starts_with(iter->name, "is_zygote")/* ||
 			/* sysop隐藏 */
-			/*susfs_starts_with(iter->name, "hide_proc_init") ||
+			susfs_starts_with(iter->name, "hide_proc_init") ||
 			susfs_starts_with(iter->name, "hide_proc_exit") ||
 			susfs_starts_with(iter->name, "add_hidden_pid") ||
 			susfs_starts_with(iter->name, "remove_hidden_pid") ||
