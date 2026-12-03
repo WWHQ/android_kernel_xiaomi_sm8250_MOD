@@ -28,7 +28,7 @@ export LC_COLLATE LC_NUMERIC
 
 export KBUILD_BUILD_VERSION=1
 export TZ=UTC
-export KBUILD_BUILD_TIMESTAMP="Mon Mar 25 06:12:26 UTC 2024"
+export KBUILD_BUILD_TIMESTAMP=Mon Mar 25 06:12:26 UTC 2024
 # Avoid interference with shell env settings
 unexport GREP_OPTIONS
 
